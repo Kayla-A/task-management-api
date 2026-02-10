@@ -1,6 +1,6 @@
 package taskmanagement.taskapi.Models;
 
-import java.time.LocalDate;
+import java.util.Date;
 
 /**
  * This class represents a Task object. A task is a piece of work to be done or undertaken.
@@ -11,14 +11,14 @@ public class Task {
     private String title;           // the title of the task
     private String description;     // a description of the task
     private boolean completion;     // the task's current completion; completed = true, incomplete = false
-    private LocalDate dueDate;      // the task's due date
-    private String priority;        // the stacks priority: none, low, medium high, urgent
+    private Date dueDate;      // the task's due date
+    private String priority;        // the stacks priority: none, low, medium, high, urgent
 
     /**
      * 
      */
-    public Task(String title, String description, LocalDate dueDate, String priority) {
-        // auto increment id
+    public Task(long id, String title, String description, Date dueDate, String priority) {
+        this.id = id;
         this.title = title;
         this.description = description;
         completion = false;
@@ -29,8 +29,8 @@ public class Task {
     /**
      * 
      */
-    public Task(String title, String description, LocalDate duDate) {
-        // auto increment id
+    public Task(long id, String title, String description, Date duDate) {
+        this.id = id;
         this.title = title;
         this.description = description;
         completion = false;
@@ -41,8 +41,8 @@ public class Task {
     /**
      * 
      */
-    public Task(String title, LocalDate duDate) {
-        // auto increment id
+    public Task(long id, String title, Date duDate) {
+        this.id = id;
         this.title = title;
         this.description = "";
         completion = false;
@@ -102,14 +102,14 @@ public class Task {
     /**
      * 
      */
-    public LocalDate getDueDate() { 
+    public Date getDueDate() { 
         return dueDate; 
     } // getDueDate
 
     /**
      * 
      */
-    public void setDueDate(LocalDate dueDate) {
+    public void setDueDate(Date dueDate) {
         this.dueDate = dueDate;
     } // setDueDate
 
