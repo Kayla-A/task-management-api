@@ -59,6 +59,14 @@ public class Task {
 
     /**
      * 
+     * @return
+     */
+    public void setId(long id) {
+        this.id = id;
+    } // setId
+
+    /**
+     * 
      */
     public String getTitle() { 
         return title; 

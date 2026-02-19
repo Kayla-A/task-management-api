@@ -53,6 +53,25 @@ public class TaskRepository {
     } // save
 
     /**
+     * 
+     * @param task
+     * @return
+     */
+    public boolean update(Task task) {
+        int rows = 0;
+        String sql = "UPDATE Tasks SET completion = ? WHERE id = ?";
+        try(Connection conn = dataSource.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setBoolean(1, task.getCompletion());
+            ps.setLong(2, task.getId());
+            rows = ps.executeUpdate();
+        } catch(SQLException e) {
+            e.printStackTrace();
+        } // try-catch
+        return rows > 0;
+    } // update
+
+    /**
      * Retrieves the task with the id {@id}
      * @param id the id of the task to find
      * @return the task with id {@id}
